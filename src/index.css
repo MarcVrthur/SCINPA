@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-ui: "Inter", -apple-system, sans-serif;
+  --font-cond: "Inter", -apple-system, sans-serif;
+  --font-mono: "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", monospace;
+
+  --color-brand-900: #312E81;
+  --color-brand-700: #4F46E5;
+  --color-brand-500: #6366F1;
+  --color-brand-100: #EEF2FF;
+
+  --color-ink-900: #0F172A;
+  --color-ink-700: #334155;
+  --color-ink-400: #64748B;
+
+  --color-surface-0: #FFFFFF;
+  --color-surface-1: #F8FAFC;
+  --color-surface-2: #F1F5F9;
+  --color-border: #E2E8F0;
+
+  --color-state-draft: #64748B;
+  --color-state-draft-bg: #F8FAFC;
+  --color-state-pending: #D97706;
+  --color-state-pending-bg: #FFFBEB;
+  --color-state-staged: #2563EB;
+  --color-state-staged-bg: #EFF6FF;
+  --color-state-conflict: #9333EA;
+  --color-state-conflict-bg: #FAF5FF;
+  --color-state-validated: #16A34A;
+  --color-state-validated-bg: #F0FDF4;
+  --color-state-rejected: #DC2626;
+  --color-state-rejected-bg: #FEF2F2;
+  --color-state-warning: #D97706;
+  --color-state-warning-bg: #FFFBEB;
+  --color-signal-recording: #EA580C;
+  --color-signal-recording-bg: #FFF7ED;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-modal: 1rem;
+}
+
+@layer base {
+  :root {
+    background-color: var(--color-surface-1);
+    color: var(--color-ink-900);
+    font-family: var(--font-ui);
+  }
+  
+  .field {
+    --radius-control: 8px;
+    --radius-card: 12px;
+    font-size: 17px;
+  }
+    
+  /* Helper overrides for field mode */
+  .field button {
+    min-height: 48px;
+  }
+}
+

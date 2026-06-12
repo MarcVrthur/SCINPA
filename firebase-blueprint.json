@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "Producer": {
+      "title": "Producer",
+      "description": "A farmer or producer in the cooperative.",
+      "type": "object",
+      "properties": {
+        "producerId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "birthYear": { "type": "number" },
+        "phone": { "type": "string" },
+        "village": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "inactive", "deceased"] },
+        "certifications": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["producerId", "fullName", "phone", "village", "status"]
+    },
+    "Parcelle": {
+      "title": "Parcelle",
+      "description": "An agricultural plot.",
+      "type": "object",
+      "properties": {
+        "parcelleId": { "type": "string" },
+        "producerId": { "type": "string" },
+        "area": { "type": "number" },
+        "gpsCoordinates": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "number" } }
+        },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["parcelleId", "producerId", "area"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Data collected in the field pending validation.",
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["staged", "validated", "conflict", "rejected"] },
+        "type": { "type": "string", "enum": ["new", "update"] },
+        "producerId": { "type": "string" },
+        "data": { "type": "object" },
+        "agentId": { "type": "string" },
+        "conflict": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "resolvedAt": { "type": "string" }
+      },
+      "required": ["status", "type", "agentId", "data", "createdAt"]
+    }
+  },
+  "firestore": {
+    "producers/{producerId}": {
+      "schema": { "$ref": "#/entities/Producer" },
+      "description": "Collection of all producers."
+    },
+    "parcelles/{parcelleId}": {
+      "schema": { "$ref": "#/entities/Parcelle" },
+      "description": "Collection of all parcelles."
+    },
+    "submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Field submissions queue."
+    }
+  }
+}
